@@ -8,8 +8,8 @@ El objetivo es identificar diferencias en los perfiles de expresión génica ent
 
 El análisis se centra en la comparación de dos condiciones experimentales:
 
-- **Obeso2:** tres muestras correspondientes a Marge, Patty y Selma Simpson.
-- **Normopeso:** tres muestras correspondientes a Bart, Lisa y Maggie Simpson.
+- **Obeso2:** tres muestras correspondientes a Marge Simpson, Patty Bouvier y Selma Bouvier.
+- **Normopeso:** tres muestras correspondientes a Bart Simpson, Lisa Simpson y Maggie Simpson.
 
 Los datos simulados contienen transcritos correspondientes a 37 genes humanos.
 
@@ -22,8 +22,8 @@ Los datos simulados contienen transcritos correspondientes a 37 genes humanos.
 │   ├── LisaSimpson_quant.sf
 │   ├── MaggieSimpson_quant.sf
 │   ├── MargeSimpson_quant.sf
-│   ├── PattySimpson_quant.sf
-│   └── SelmaSimpson_quant.sf
+│   ├── PattyBouvier_quant.sf
+│   └── SelmaBouvier_quant.sf
 │
 ├── Design.csv
 ├── Transcrito_a_Gen.tsv

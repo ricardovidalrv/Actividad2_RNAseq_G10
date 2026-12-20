@@ -120,6 +120,12 @@ Su estructura sigue el formato estándar de Salmon:
 
 Estos archivos constituyen la entrada para la obtención de la matriz de conteos agregada a nivel génico mediante `tximport`.
 
+## Ejecución del pipeline
+
+1. Clonar o descargar el repositorio.
+2. Cargarlo en una máquina virtual con consola de BASH, preferiblemente LINUX o usar consola WSL en windows
+3. Comprobar que los archivos de entrada se encuentran en las ubicaciones indicadas en la estructura del proyecto.
+4. Ejecutar el script en la consola con `./script.sh` desde el directorio en el que se encuentre el fichero
 
 
 

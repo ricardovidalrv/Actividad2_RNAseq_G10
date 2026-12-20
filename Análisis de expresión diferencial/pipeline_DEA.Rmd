@@ -33,7 +33,7 @@ for (p in pkgs_bioc) {
     BiocManager::install(p, ask = FALSE, update = FALSE)}}
 
 # Instalación de paquetes desde CRAN
-pkgs_cran <- c("ggplot2", "EnhancedVolcano", "pheatmap", "svglite", "here")
+pkgs_cran <- c("ggplot2", "ggrepel", "EnhancedVolcano", "pheatmap", "svglite", "here")
 
 for (p in pkgs_cran) {
   if (!requireNamespace(p, quietly = TRUE)) {
@@ -213,15 +213,24 @@ plotMA(res)
 
 # Volcano plot
 vol <- res_df[!is.na(res_df$padj), ]
+
 vol$categoria <- "NS"
 vol$categoria[vol$padj < 0.05 & vol$log2FoldChange >  0.7] <- "Up"
 vol$categoria[vol$padj < 0.05 & vol$log2FoldChange < -0.7] <- "Down"
+
 ggplot(vol, aes(log2FoldChange, -log10(padj), colour = categoria)) +
   geom_point(alpha = 0.5) +
+  geom_text_repel(
+    data = subset(vol, categoria != "NS"),
+    aes(label = rownames(subset(vol, categoria != "NS"))),
+    size = 2,
+    max.overlaps = Inf,
+    show.legend = FALSE
+  ) +
   scale_colour_manual(values = c(Down = "blue", NS = "grey70", Up = "red")) +
   geom_vline(xintercept = c(-0.75, 0.75), linetype = 2) +
   geom_hline(yintercept = -log10(0.05), linetype = 2) +
-  ggtitle(paste("Obeso2 vs Normopeso"))
+  ggtitle("Obeso2 vs Normopeso") 
 
 # Enhanced Volcano plot
 EnhancedVolcano(res_df, lab = res_df$Gene.ID, x = 'log2FoldChange', y = 'padj',
@@ -288,8 +297,8 @@ ego_simple <- simplify(ego_bp, cutoff = 0.7, by = "p.adjust", select_fun = min)
 
 ego_df_simple <- as.data.frame(ego_simple)
 nrow(ego_df_simple)
-ego_df[order(ego_df$p.adjust),
-       c("Description", "GeneRatio", "BgRatio", "Count", "p.adjust", "geneID")]
+head(ego_df_simple[order(ego_df_simple$p.adjust),
+       c("Description", "GeneRatio", "BgRatio", "Count", "p.adjust", "geneID")])
 
 dotplot(ego_simple, showCategory = 10)
 
